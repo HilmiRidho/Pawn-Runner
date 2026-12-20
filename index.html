@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pawn Runner: The Lost Egg</title>
+<meta name="claude:search" content="A 2D jungle adventure platformer. Play as a pawn collecting three eggs per level, stomping frogs, climbing ladders, and crossing collapsing wooden bridges to reach the finish flag. Similar to Mario or classic jungle platformers; playable with a keyboard or touch screen.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="w"><div id="g">
+<canvas id="c" width="960" height="540"></canvas>
+<img id="hp" class="b" data-i="pause" data-a="pause" style="display:none" alt="Pause">
+<div id="tc"><div class="cl"><img data-i="backT" data-p="l" alt="Left"><img data-i="backT" data-p="r" style="transform:scaleX(-1)" alt="Right"></div>
+<div class="cl"><img data-i="backT" data-p="u" style="transform:rotate(90deg)" alt="Up"><img data-i="backT" data-p="d" style="transform:rotate(-90deg)" alt="Down"><img data-i="jump" data-p="j" alt="Jump"></div></div>
+<div class="s on" id="menu"><div class="p"><h1>Pawn Runner</h1><h2>The Lost Egg</h2>
+<img class="b w" data-i="start" data-a="start" alt="Start"><img class="b w" data-i="setting" data-a="settings" alt="Settings"><img class="b w" data-i="quit" data-a="exit" alt="Quit">
+</div></div>
+<div id="ed"><div id="pal"></div><div id="eb"><span class="eb" data-a="cmenu">MENU</span><span class="eb" data-a="ctest">PLAY</span><span class="eb" data-a="cclear" id="ccl">CLEAR</span><span class="eb" data-t="erase">ERASE</span><span class="eb" data-t="pan">PAN</span><span class="eb" data-a="cth" id="cth">THEME</span><span id="edh"></span><span class="eb" data-h="l">LEFT</span><span class="eb" data-h="r">RIGHT</span><span class="eb" data-a="cwm">-</span><span id="cwv"></span><span class="eb" data-a="cwp">+</span></div></div>
+<div class="s" id="settings"><h1>SETTINGS</h1><div id="sr"></div><div class="sf"><span data-a="sdef">SET TO DEFAULT</span><span data-a="sback">BACK</span></div></div>
+<div class="s" id="pause"><div class="p"><div class="row"><img class="b r" data-i="play" data-a="resume" alt="Resume"><img class="b r" data-i="restart" data-a="restart" alt="Restart"></div><img class="b w" data-i="quit" data-a="quit" alt="Quit"></div></div>
+<div class="s" id="over"><div class="p"><h1>Game Over</h1><div class="row"><img class="b r" data-i="restart" data-a="restart" alt="Restart"></div><img class="b w" data-i="quit" data-a="quit" alt="Menu"></div></div>
+<div class="s" id="win"><div class="p"><h1>Level Complete!</h1><div class="row" id="wi"></div><div class="rs" id="wr"></div>
+<div class="row"><img class="b r" data-i="restart" data-a="restart" alt="Restart"><img class="b r" data-i="fwd" data-a="next" id="nx" alt="Next Level"></div><img class="b w" data-i="quit" data-a="quit" alt="Main Menu"></div></div>
+</div></div>
+<script src="game.js"></script></body></html>

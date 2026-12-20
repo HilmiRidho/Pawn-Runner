@@ -1,0 +1,50 @@
+{
+  "name": "pawn-runner",
+  "productName": "Pawn Runner",
+  "version": "1.0.0",
+  "description": "Pawn Runner: The Lost Egg - 2D jungle platformer",
+  "author": "Pawn Runner",
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "prepare:web": "node scripts/prepare.js",
+    "start": "npm run prepare:web && electron .",
+    "build:win": "npm run prepare:web && electron-builder --win --x64 --publish never",
+    "build:linux": "npm run prepare:web && electron-builder --linux --x64 --publish never",
+    "build:android": "npm run prepare:web && npx cap sync android"
+  },
+  "build": {
+    "appId": "com.pawnrunner.lostegg",
+    "productName": "Pawn Runner",
+    "directories": { "output": "dist" },
+    "icon": "assets/icon.png",
+    "files": ["electron/**/*", "www/**/*", "package.json"],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "linux": {
+      "target": [
+        { "target": "AppImage", "arch": ["x64"] },
+        { "target": "deb", "arch": ["x64"] }
+      ],
+      "category": "Game",
+      "maintainer": "Pawn Runner <noreply@pawnrunner.local>",
+      "synopsis": "2D jungle platformer",
+      "artifactName": "PawnRunner-${version}-linux.${ext}"
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "artifactName": "PawnRunner-${version}-setup.${ext}" },
+    "portable": { "artifactName": "PawnRunner-${version}-portable.${ext}" }
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}
